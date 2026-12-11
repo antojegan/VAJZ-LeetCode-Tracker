@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.gradle/
+.kotlin/
+.idea/
+build/
+local.properties
+.env
+*.log
+*.apk
+backend/db.json
+leetcode_tracker_complete_data.json
