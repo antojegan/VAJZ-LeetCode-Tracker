@@ -67,7 +67,7 @@ const MongooseQuestionCache = mongoose.model('QuestionCache', QuestionCacheSchem
 const MongooseSyncJob = mongoose.model('SyncJob', SyncJobSchema);
 
 // --- LOCAL JSON DATABASE FALLBACK IMPLEMENTATION ---
-const DB_FILE = path.resolve('db.json');
+const DB_FILE = path.resolve(process.env.VAJZ_DATA_FILE || 'db.json');
 
 function initDb() {
   if (!fs.existsSync(DB_FILE)) {
