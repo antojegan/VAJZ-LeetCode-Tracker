@@ -5,6 +5,7 @@ import dotenv from 'dotenv';
 import net from 'net';
 import { fileURLToPath } from 'node:url';
 import { requireGoogleSignIn } from './hosted-auth.js';
+import { restoreInitialSnapshot } from './restore-snapshot.js';
 import { Group, Problem, QuestionCache, SyncJob } from './models.js';
 import { fetchProblemDetails } from './leetcodeService.js';
 import { syncAllUsers, syncUserProgress, getSyncJobStatus } from './syncQueue.js';
@@ -16,8 +17,12 @@ const PORT = process.env.PORT || 5000;
 const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/leetcode_tracker';
 
 const hosted = process.env.VAJZ_HOSTED === 'true' || Boolean(process.env.RAILWAY_ENVIRONMENT_ID);
-if (hosted) requireGoogleSignIn(app);
-else app.use(cors());
+if (hosted) {
+  requireGoogleSignIn(app);
+  restoreInitialSnapshot();
+} else {
+  app.use(cors());
+}
 app.use(express.json());
 
 // Check if MongoDB is listening on port 27017
