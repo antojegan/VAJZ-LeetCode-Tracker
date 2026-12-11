@@ -24,7 +24,7 @@ The API listens on port 5000. If local MongoDB is unavailable, the backend creat
 
 ```sh
 cd frontend
-npm ci
+npm ci --legacy-peer-deps
 npm run dev
 ```
 
