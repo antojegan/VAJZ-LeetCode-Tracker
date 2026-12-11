@@ -1,10 +1,6 @@
-# VAJZ
+# VAJZ - LeetCode Tracker
 
 VAJZ tracks LeetCode assignments by group, shows completion in a dashboard, and exports progress to CSV. The project includes a React web app, a Node.js API, and an Android app.
-
-## Get the source
-
-Download [VAJZ-source.zip](VAJZ-source.zip) from the repository and extract it. Run the commands below from the extracted folder containing `backend`, `frontend`, and `android-kc-leetcode`.
 
 ## Run the web app
 
@@ -39,3 +35,7 @@ Open http://localhost:5173. Create a group, add a LeetCode profile and an assign
 For a debug APK from the Android project directory, run `./gradlew assembleDebug` on macOS or Linux, or `gradlew.bat assembleDebug` on Windows. Find the APK under `app/build/outputs/apk/debug/`.
 
 The Android app uses its own bundled assignment data and starts with an empty student list. Run the web app to import profiles and sync progress with LeetCode.
+
+## Download the complete source package
+
+[Download VAJZ-source.zip](VAJZ-source.zip) and extract it. Run the commands above from the extracted folder containing `backend`, `frontend`, and `android-kc-leetcode`.
